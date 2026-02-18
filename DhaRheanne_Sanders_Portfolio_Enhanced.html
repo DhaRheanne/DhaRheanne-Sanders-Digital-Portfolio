@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharheanne Sanders — Architectural Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F3;
+    --warm-white: #FFFFFF;
+    --charcoal: #1A1A1A;
+    --slate: #4A4A4A;
+    --gold: #C9A961;
+    --gold-dark: #9D7E3C;
+    --muted: #8A8A8A;
+    --rule: #E5E0D8;
+    --accent: #2C5F7D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--cream);
+    color: var(--charcoal);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* ══════ COVER PAGE ══════ */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      linear-gradient(30deg, rgba(201,169,97,0.03) 12%, transparent 12.5%, transparent 87%, rgba(201,169,97,0.03) 87.5%, rgba(201,169,97,0.03)),
+      linear-gradient(150deg, rgba(201,169,97,0.03) 12%, transparent 12.5%, transparent 87%, rgba(201,169,97,0.03) 87.5%, rgba(201,169,97,0.03)),
+      linear-gradient(30deg, rgba(201,169,97,0.03) 12%, transparent 12.5%, transparent 87%, rgba(201,169,97,0.03) 87.5%, rgba(201,169,97,0.03)),
+      linear-gradient(150deg, rgba(201,169,97,0.03) 12%, transparent 12.5%, transparent 87%, rgba(201,169,97,0.03) 87.5%, rgba(201,169,97,0.03));
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+    pointer-events: none;
+  }
+
+  .cover-inner { position: relative; z-index: 1; max-width: 800px; }
+
+  .cover-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  .cover-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 10vw, 110px);
+    font-weight: 400;
+    color: var(--warm-white);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+  }
+
+  .cover-name em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+    margin-top: 8px;
+  }
+
+  .cover-title {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 32px;
+    margin-bottom: 60px;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 60px;
+  }
+
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    max-width: 640px;
+    margin: 0 auto 72px;
+  }
+
+  .cover-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cover-stat-icon {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 8px;
+    opacity: 0.7;
+  }
+
+  .cover-stat-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .cover-stat-value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .cover-contact {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    border-top: 1px solid rgba(201,169,97,0.2);
+    padding-top: 40px;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cover-contact a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ══════ SECTION HEADER ══════ */
+  .section-header {
+    padding: 100px 80px 60px;
+    background: var(--cream);
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 24px;
+  }
+
+  .section-title em { 
+    font-style: italic; 
+    color: var(--accent);
+  }
+
+  .section-intro {
+    max-width: 720px;
+    margin-top: 20px;
+    font-size: 16px;
+    color: var(--slate);
+    line-height: 1.8;
+  }
+
+  /* ══════ PROFILE ══════ */
+  .profile-section {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0;
+    background: var(--warm-white);
+  }
+
+  .profile-text {
+    padding: 80px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .profile-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 28px;
+    color: var(--charcoal);
+  }
+
+  .profile-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--slate);
+    margin-bottom: 20px;
+  }
+
+  .skills-grid {
+    padding: 80px 60px;
+    background: linear-gradient(135deg, #FAFAF8 0%, #F5F3EE 100%);
+  }
+
+  .skills-grid h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 32px;
+    color: var(--charcoal);
+  }
+
+  .skill-category {
+    margin-bottom: 32px;
+  }
+
+  .skill-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .skill-list {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 2;
+  }
+
+  /* ══════ STATS BAR ══════ */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--charcoal);
+    padding: 0;
+  }
+
+  .stat {
+    padding: 56px 40px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    position: relative;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    opacity: 0.4;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ══════ CATEGORY DIVIDER ══════ */
+  .category-divider {
+    background: linear-gradient(to right, var(--cream) 0%, #F8F6F1 100%);
+    padding: 80px 80px 40px;
+    border-top: 3px solid var(--gold);
+  }
+
+  .category-divider-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .category-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .category-divider-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--charcoal);
+    flex: 1;
+  }
+
+  .category-divider-num {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold-dark);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  /* ══════ PROJECT CARDS ══════ */
+  .projects-grid {
+    padding: 0 80px 80px;
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .project-card {
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s ease;
+    page-break-inside: avoid;
+  }
+
+  .project-card:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  .project-card.reverse {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-card.reverse .project-image-wrap {
+    order: 2;
+  }
+
+  .project-card.reverse .project-body {
+    order: 1;
+  }
+
+  .project-image-wrap {
+    width: 100%;
+    min-height: 400px;
+    overflow: hidden;
+    background: var(--charcoal);
+    position: relative;
+  }
+
+  .project-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  .project-card:hover .project-image-wrap img {
+    transform: scale(1.05);
+  }
+
+  .project-category-tag {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    background: var(--gold);
+    padding: 8px 16px;
+    z-index: 2;
+  }
+
+  .project-body {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .project-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .project-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--gold-dark);
+    font-weight: 600;
+  }
+
+  .project-year {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+  }
+
+  .project-location {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .project-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 24px;
+  }
+
+  .spec {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .spec-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .spec-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+
+  .project-description {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--slate);
+  }
+
+  /* ══════ FOOTER ══════ */
+  .portfolio-footer {
+    background: var(--charcoal);
+    padding: 60px 80px;
+    text-align: center;
+    border-top: 4px solid var(--gold);
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--warm-white);
+    margin-bottom: 20px;
+  }
+
+  .footer-title {
+    font-size: 12px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  .footer-contact {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 2;
+    margin-bottom: 32px;
+  }
+
+  .footer-contact a { color: var(--gold); text-decoration: none; }
+
+  .footer-note {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ══════ PRINT ══════ */
+  @media print {
+    .project-card { page-break-inside: avoid; }
+    .category-divider { page-break-before: always; }
+  }
+
+  @media (max-width: 900px) {
+    .profile-section { grid-template-columns: 1fr; }
+    .profile-text { border-right: none; padding: 60px 40px; }
+    .skills-grid { padding: 60px 40px; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-card.reverse .project-image-wrap { order: 1; }
+    .project-card.reverse .project-body { order: 2; }
+    .section-header, .category-divider, .projects-grid { padding-left: 40px; padding-right: 40px; }
+    .cover-stats { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ COVER ══════════════ -->
+<section class="cover">
+  <div class="cover-inner">
+    <p class="cover-eyebrow">Architectural Portfolio · 2022–2026</p>
+    <h1 class="cover-name">Dharheanne<br><em>Sanders</em></h1>
+    <p class="cover-title">Architectural Designer</p>
+    <div class="cover-divider"></div>
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <svg class="cover-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold)">
+          <path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+        </svg>
+        <span class="cover-stat-label">Education</span>
+        <span class="cover-stat-value">Master of Architecture<br>Florida International University</span>
+      </div>
+      <div class="cover-stat">
+        <svg class="cover-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold)">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z"/>
+        </svg>
+        <span class="cover-stat-label">Experience</span>
+        <span class="cover-stat-value">3+ Years Professional Practice<br>20+ Projects Delivered</span>
+      </div>
+      <div class="cover-stat">
+        <svg class="cover-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold)">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+        </svg>
+        <span class="cover-stat-label">Sectors</span>
+        <span class="cover-stat-value">Healthcare · Aviation · Civic<br>Education · Municipal · Commercial</span>
+      </div>
+    </div>
+    <div class="cover-contact">
+      (904) 993-5583 &nbsp;·&nbsp; <a href="mailto:darisanders@gmail.com">darisanders@gmail.com</a> &nbsp;·&nbsp; Riverview, Florida
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PROFILE ══════════════ -->
+<section class="section-header">
+  <p class="section-eyebrow">01 — Introduction</p>
+  <h2 class="section-title">Designer of <em>Purposeful</em> Spaces</h2>
+  <p class="section-intro">A selection of architectural projects completed during my tenure at The Lunz Group (2022–2025), representing work across healthcare, aviation, public safety, education, municipal planning, and commercial sectors throughout Florida.</p>
+</section>
+
+<div class="profile-section">
+  <div class="profile-text">
+    <h2>Professional Profile</h2>
+    <p>Results-driven Architectural Designer with 3+ years of experience delivering innovative design solutions across diverse project types. My work spans the full arc of the design process — from initial programming and master planning through construction documentation, client presentations, and construction administration.</p>
+    <p>At The Lunz Group, I worked on the design team developing and coordinating 20+ architectural projects ranging from healthcare facilities to aviation hangars. Throughout my career I have continued to produce comprehensive project documentation encompassing design visuals, technical drawings, and supporting details to facilitate client approval.</p>
+  </div>
+  <div class="skills-grid">
+    <h2>Core Competencies</h2>
+    <div class="skill-category">
+      <div class="skill-label">Technical Software</div>
+      <div class="skill-list">AutoCAD · Revit · Rhino · Twinmotion<br>Photoshop · Illustrator · InDesign · Matterport</div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-label">Professional Skills</div>
+      <div class="skill-list">Analytical Problem Solving<br>Creative Design Development<br>Detail-Oriented Project Management<br>Client Consultation & Coordination<br>Technical Drawing & Documentation<br>Presentation Development</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ STATS BAR ══════════════ -->
+<div class="stats-bar">
+  <div class="stat">
+    <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold)">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z"/>
+    </svg>
+    <div class="stat-number">20+</div>
+    <div class="stat-label">Projects Delivered</div>
+  </div>
+  <div class="stat">
+    <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold)">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+    </svg>
+    <div class="stat-number">6</div>
+    <div class="stat-label">Market Sectors</div>
+  </div>
+  <div class="stat">
+    <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold)">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+    <div class="stat-number">3+</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat">
+    <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold)">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+    </svg>
+    <div class="stat-number">FL</div>
+    <div class="stat-label">Central Florida Focus</div>
+  </div>
+</div>
+
+<!-- ══════════════ HEALTHCARE ══════════════ -->
+<div class="category-divider">
+  <div class="category-divider-inner">
+    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-dark)">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+    </svg>
+    <span class="category-divider-label">Healthcare & Medical Facilities</span>
+    <span class="category-divider-num">02 — Sector One</span>
+  </div>
+</div>
+
+<div class="projects-grid">
+  
+  <!-- Project 1 -->
+  <div class="project-card">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=Central+Florida+Health+Care" alt="Central Florida Health Care Frostproof">
+      <span class="project-category-tag">Healthcare</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 01</span>
+        <span class="project-year">2022–2024</span>
+      </div>
+      <h3 class="project-name">Central Florida Health Care — Frostproof Facility</h3>
+      <p class="project-location">Frostproof, Polk County, Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Size</span><span class="spec-value">Est. 8,000–15,000 SF</span></div>
+        <div class="spec"><span class="spec-label">Type</span><span class="spec-value">New Construction</span></div>
+        <div class="spec"><span class="spec-label">Sector</span><span class="spec-value">Healthcare / FQHC</span></div>
+      </div>
+      <p class="project-description">A comprehensive healthcare facility design and planning project for Central Florida Health Care, a federally qualified health center serving rural Polk County communities. The project involved complete architectural programming, design development, and construction documentation for a full-service outpatient medical facility.</p>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-card reverse">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=Lakeland+Regional+Health" alt="Lakeland Regional Health MOB">
+      <span class="project-category-tag">Healthcare</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 02</span>
+        <span class="project-year">2022–2025</span>
+      </div>
+      <h3 class="project-name">Lakeland Regional Health — I-4 & Kathleen Medical Office Building</h3>
+      <p class="project-location">Lakeland, Polk County, Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Size</span><span class="spec-value">Est. 30,000+ SF Multi-Story</span></div>
+        <div class="spec"><span class="spec-label">Type</span><span class="spec-value">New Construction</span></div>
+        <div class="spec"><span class="spec-label">Client</span><span class="spec-value">Lakeland Regional Health</span></div>
+      </div>
+      <p class="project-description">A multi-story medical office complex designed for Lakeland Regional Health, one of Central Florida's leading health systems, strategically located at the high-visibility intersection of I-4 and Kathleen Road. The project required sophisticated coordination of physician office suites, diagnostic imaging, clinical support spaces, and patient-centered amenity areas across multiple floors.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ AVIATION ══════════════ -->
+<div class="category-divider">
+  <div class="category-divider-inner">
+    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-dark)">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+    </svg>
+    <span class="category-divider-label">Aviation & Industrial</span>
+    <span class="category-divider-num">03 — Sector Two</span>
+  </div>
+</div>
+
+<div class="projects-grid">
+  
+  <!-- Project 3 -->
+  <div class="project-card">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=Lakeland+Linder+Airport" alt="Lakeland Linder International Airport">
+      <span class="project-category-tag">Aviation</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 03</span>
+        <span class="project-year">2022–2025</span>
+      </div>
+      <h3 class="project-name">Lakeland Linder International Airport</h3>
+      <p class="project-location">Lakeland, Polk County, Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Size</span><span class="spec-value">Est. 60,000+ SF Combined</span></div>
+        <div class="spec"><span class="spec-label">Type</span><span class="spec-value">New Construction</span></div>
+        <div class="spec"><span class="spec-label">Client</span><span class="spec-value">Lakeland Linder Int'l Airport</span></div>
+      </div>
+      <p class="project-description">Dual hangar complex design and development for Lakeland Linder International Airport — a facility with which The Lunz Group has had a long-standing relationship spanning dozens of aviation projects. These hangars were designed to accommodate large-format aircraft with clear-span structural systems.</p>
+    </div>
+  </div>
+
+  <!-- Project 4 -->
+  <div class="project-card reverse">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=City+of+Lakeland+Hangar" alt="City of Lakeland Hangar">
+      <span class="project-category-tag">Municipal Aviation</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 04</span>
+        <span class="project-year">2022–2024</span>
+      </div>
+      <h3 class="project-name">City of Lakeland Hangar Facility</h3>
+      <p class="project-location">Lakeland, Polk County, Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Client</span><span class="spec-value">City of Lakeland</span></div>
+        <div class="spec"><span class="spec-label">Type</span><span class="spec-value">Municipal Aviation</span></div>
+        <div class="spec"><span class="spec-label">Procurement</span><span class="spec-value">Public Bid</span></div>
+      </div>
+      <p class="project-description">Municipal aviation hangar development for the City of Lakeland, requiring navigation of public procurement processes alongside technical design demands. The facility was designed to serve city aviation assets with a focus on operational efficiency, code compliance, and long-term maintainability.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ PUBLIC SAFETY ══════════════ -->
+<div class="category-divider">
+  <div class="category-divider-inner">
+    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-dark)">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+    </svg>
+    <span class="category-divider-label">Public Safety & Emergency Services</span>
+    <span class="category-divider-num">04 — Sector Three</span>
+  </div>
+</div>
+
+<div class="projects-grid">
+  
+  <!-- Project 5 -->
+  <div class="project-card">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=Winter+Haven+Fire+Station" alt="Winter Haven Fire Station No. 4">
+      <span class="project-category-tag">Fire & EMS</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 05</span>
+        <span class="project-year">2023–2025</span>
+      </div>
+      <h3 class="project-name">Winter Haven Fire Station No. 4</h3>
+      <p class="project-location">Winter Haven, Polk County, Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Client</span><span class="spec-value">City of Winter Haven</span></div>
+        <div class="spec"><span class="spec-label">Site</span><span class="spec-value">Polk State College</span></div>
+        <div class="spec"><span class="spec-label">Type</span><span class="spec-value">New Fire Station</span></div>
+      </div>
+      <p class="project-description">Modern fire and emergency services facility designed for the City of Winter Haven, situated on the Polk State College campus. The station accommodates both fire and EMS personnel, featuring apparatus bays, living quarters, offices, and a community meeting room.</p>
+    </div>
+  </div>
+
+  <!-- Project 6 -->
+  <div class="project-card reverse">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=Sanford+Fire+Station" alt="Sanford Fire Station No. 40">
+      <span class="project-category-tag">Fire & EMS</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 06</span>
+        <span class="project-year">2022–2024</span>
+      </div>
+      <h3 class="project-name">Sanford Fire Station No. 40</h3>
+      <p class="project-location">Sanford, Seminole County, Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Client</span><span class="spec-value">City of Sanford</span></div>
+        <div class="spec"><span class="spec-label">Type</span><span class="spec-value">Public Safety Facility</span></div>
+        <div class="spec"><span class="spec-label">Scope</span><span class="spec-value">Design & Construction Docs</span></div>
+      </div>
+      <p class="project-description">Public safety facility design and construction documentation for the City of Sanford's Fire Station No. 40. Designed to current code standards for fire station occupancy, this project includes apparatus bays scaled to accommodate modern emergency response vehicles.</p>
+    </div>
+  </div>
+
+  <!-- Project 7 -->
+  <div class="project-card">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=Sheriff+Command+Center" alt="Sheriff's East District Command Center">
+      <span class="project-category-tag">Law Enforcement</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 07</span>
+        <span class="project-year">2023–2025</span>
+      </div>
+      <h3 class="project-name">Sheriff's East District Command Center</h3>
+      <p class="project-location">East District, Central Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Type</span><span class="spec-value">Law Enforcement HQ</span></div>
+        <div class="spec"><span class="spec-label">Sector</span><span class="spec-value">Public Safety / Civic</span></div>
+        <div class="spec"><span class="spec-label">Scope</span><span class="spec-value">New Construction</span></div>
+      </div>
+      <p class="project-description">Law enforcement operational headquarters designed as the primary command and administrative center for a Sheriff's Office East District. The project required careful security planning, controlled access zoning, and durable, low-maintenance material specifications.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ EDUCATION ══════════════ -->
+<div class="category-divider">
+  <div class="category-divider-inner">
+    <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold-dark)">
+      <path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+    </svg>
+    <span class="category-divider-label">Educational & Institutional</span>
+    <span class="category-divider-num">05 — Sector Four</span>
+  </div>
+</div>
+
+<div class="projects-grid">
+  
+  <!-- Project 8 -->
+  <div class="project-card">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=Florida+Polytechnic" alt="Florida Polytechnic University Student Housing">
+      <span class="project-category-tag">Higher Education</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 08</span>
+        <span class="project-year">Completed Fall 2024</span>
+      </div>
+      <h3 class="project-name">Florida Polytechnic University — Student Housing Development</h3>
+      <p class="project-location">Lakeland, Polk County, Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Size</span><span class="spec-value">137,000 SF · 5 Stories</span></div>
+        <div class="spec"><span class="spec-label">Beds</span><span class="spec-value">430 Beds</span></div>
+        <div class="spec"><span class="spec-label">Value</span><span class="spec-value">$42 Million</span></div>
+        <div class="spec"><span class="spec-label">Standard</span><span class="spec-value">LEED Silver</span></div>
+      </div>
+      <p class="project-description">Residence Hall Phase III at Florida Polytechnic University — the university's first wholly owned dormitory. The Lunz Group contributed as local architect partner leading interior design efforts for this 430-bed facility. Designed to LEED Silver standards with sustainable features supporting Florida Poly's position as the #1 ranked public college in the Southeast.</p>
+    </div>
+  </div>
+
+  <!-- Project 9 -->
+  <div class="project-card reverse">
+    <div class="project-image-wrap">
+      <img src="https://placehold.co/800x600/1a1a1a/c9a961?text=Plant+City+Tennis+Center" alt="Plant City Tennis Center">
+      <span class="project-category-tag">Recreational</span>
+    </div>
+    <div class="project-body">
+      <div class="project-meta-row">
+        <span class="project-number">No. 09</span>
+        <span class="project-year">2022–2024</span>
+      </div>
+      <h3 class="project-name">Plant City Tennis Center</h3>
+      <p class="project-location">Plant City, Hillsborough County, Florida</p>
+      <div class="project-specs">
+        <div class="spec"><span class="spec-label">Size</span><span class="spec-value">Est. 3,000+ SF Clubhouse</span></div>
+        <div class="spec"><span class="spec-label">Sector</span><span class="spec-value">Public / Recreation</span></div>
+        <div class="spec"><span class="spec-label">Scope</span><span class="spec-value">Full Interior & Exterior</span></div>
+      </div>
+      <p class="project-description">A new civic tennis facility featuring a two-story clubhouse with climate-controlled player lounge, pro shop, ADA-compliant restrooms, and a 3,000 SF covered observation deck. The court complex includes six lighted HydroGrid clay courts and four lighted hard surface courts, positioned to accommodate everything from casual play to USTA-sanctioned tournament events.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="portfolio-footer">
+  <div class="footer-name">Dharheanne Sanders</div>
+  <div class="footer-title">Architectural Designer</div>
+  <div class="footer-contact">
+    (904) 993-5583 &nbsp;·&nbsp; <a href="mailto:darisanders@gmail.com">darisanders@gmail.com</a> &nbsp;·&nbsp; Riverview, Florida<br>
+    The Lunz Group (2022–2025)<br>
+    Master of Architecture — Florida International University
+  </div>
+  <div class="footer-note">Portfolio · 2022–2026 · All project information compiled from professional experience</div>
+</footer>
+
+</body>
+</html>
